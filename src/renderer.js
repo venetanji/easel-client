@@ -2168,7 +2168,15 @@ function wireRenderer({ document, client }) {
   }
 
   chatHistoryButton.addEventListener('click', () => {
-    showHistory();
+    if (chatHistoryPanel.hidden) showHistory();
+    else showConversation();
+  });
+  document.getElementById('history-close').addEventListener('click', () => showConversation());
+  chatHistoryPanel.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !event.defaultPrevented) {
+      event.preventDefault();
+      showConversation();
+    }
   });
 
   async function refreshAssets() {

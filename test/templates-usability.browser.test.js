@@ -36,6 +36,12 @@ test('Templates remains discoverable and creation reveals the result at desktop 
       };
       window.easelClient = new Proxy(api, { get: (target, name) => target[name] || (async () => []) });
     }, listTemplates({ includePlanned: true }));
+    // A 960 × 720 window at 125% scale should expose every starter without a second scrollbar.
+    await page.setViewportSize({ width: 768, height: 576 });
+    await page.goto(pathToFileURL(path.join(__dirname, '..', 'src', 'index.html')).href);
+    await page.locator('#canvas-start-composer #message').waitFor();
+    assert.equal(await page.locator('.canvas-starter').last().evaluate(starter =>
+      starter.getBoundingClientRect().bottom <= innerHeight && document.documentElement.scrollHeight <= innerHeight), true);
     for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768 }, { width: 800, height: 700 }, { width: 600, height: 500 }]) {
       await page.setViewportSize(viewport);
       await page.goto(pathToFileURL(path.join(__dirname, '..', 'src', 'index.html')).href);
@@ -60,6 +66,7 @@ test('Templates remains discoverable and creation reveals the result at desktop 
       assert.equal(await page.locator('#templates-list .template-state').filter({ hasText: /^Ready$/ }).count(), 0);
       const row = await choice.boundingBox();
       await choice.click({ position: { x: row.width - 8, y: row.height - 8 } });
+      assert.equal(await page.locator('.templates-intro').isVisible(), false);
       assert.equal(await page.locator('.template-technical').evaluate(node => node.open), false);
       const navigation = await page.locator('#templates-detail').evaluate(detail => {
         const back = [...detail.querySelectorAll('button')].find(button => button.textContent === 'All templates');
@@ -158,7 +165,11 @@ test('drawer transitions keep inactive chat covered at every animation stage', {
         }, { toggle, panel });
         assert.ok(stages.every(stage => stage.covered && stage.chatHidden), `${panel} exposes chat: ${JSON.stringify(stages)}`);
       }
-      await page.locator('#nav-chat').click();
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('#chat-history-panel').isVisible(), false);
+      assert.equal(await page.locator('#message').evaluate(input => document.activeElement === input && getComputedStyle(input).outlineStyle !== 'none'), true);
+      await page.locator('#chat-history-open').click();
+      await page.locator('#history-close').click();
       assert.equal(await page.locator('#message').inputValue(), 'Keep this draft');
       assert.equal(await page.locator('#conversation-panel').isVisible(), true);
     }

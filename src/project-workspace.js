@@ -597,12 +597,14 @@ function createProjectWorkspace({ document, client, storage, onSelection, onStat
   function updateJobCard(figure, job) {
     const terminal = ['ready', 'failed', 'cancelled'].includes(job.status);
     const status = job.status === 'ready' ? 'Ready' : job.status === 'cancelled' ? 'Tracking canceled' : job.status === 'failed' ? 'Generation failed' : job.status === 'downloading' ? 'Saving media' : job.status === 'queued' || job.providerStatus === 'queued' ? 'Queued' : 'Generating';
-    figure.querySelector('.media-job-status').textContent = status;
+    figure.dataset.status = job.status;
+    const showProgress = !terminal && job.progress > 0 && job.progress < 100;
+    figure.querySelector('.media-job-status').textContent = showProgress ? `${status} · ${job.progress}%` : status;
     const cog = figure.querySelector('.media-job-cog');
-    if (terminal) cog.setAttribute('hidden', '');
+    if (terminal || showProgress) cog.setAttribute('hidden', '');
     else cog.removeAttribute('hidden');
     const progress = figure.querySelector('.media-job-progress');
-    progress.hidden = terminal || !(job.progress > 0 && job.progress < 100);
+    progress.hidden = !showProgress;
     progress.value = job.progress || 0;
     progress.setAttribute('aria-label', `${status}: ${job.progress || 0}%`);
     const details = [];
@@ -611,12 +613,12 @@ function createProjectWorkspace({ document, client, storage, onSelection, onStat
     if (!terminal) {
       if (Number.isInteger(job.queuePosition) && job.queuePosition > 0) details.push(`Queue position ${job.queuePosition}`);
       if (Number.isFinite(job.estimatedWaitSeconds)) details.push(job.estimatedWaitSeconds < 60 ? `About ${Math.max(1, Math.round(job.estimatedWaitSeconds))} seconds` : `About ${Math.ceil(job.estimatedWaitSeconds / 60)} min`);
-      else details.push(job.status === 'downloading' ? 'Downloading output' : 'Waiting for the provider');
+      else if (!showProgress && job.status !== 'downloading') details.push('Waiting for the provider');
     }
     if (job.status === 'cancelled') details.push('Provider generation may continue');
     figure.querySelector('.media-job-detail').textContent = details.join(' / ');
     const error = figure.querySelector('.media-job-error');
-    error.hidden = !job.error;
+    error.hidden = !job.error || (terminal && job.status !== 'failed');
     error.textContent = job.status === 'failed' ? job.error || '' : 'Retrieval will retry. Job ID is saved.';
     error.title = job.error || '';
     figure.querySelector('.media-job-recovery').hidden = !job.error || terminal;
