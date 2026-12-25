@@ -106,6 +106,10 @@ test('Jobs separates generation from saved media, keeps cancel usable when busy,
       assert.equal(await queued.locator('.media-job-cancel').isEnabled(), true);
       assert.equal(await queued.locator('.media-job-cog').isVisible(), true);
       assert.match(await queued.textContent(), /Queued/);
+      await page.evaluate(() => window.emitJob({ type: 'media-job', job: { id: '1'.repeat(32), status: 'generating', progress: 42 } }));
+      assert.match(await queued.locator('.media-job-status').textContent(), /Generating · 42%/);
+      assert.equal(await queued.locator('.media-job-cog').isVisible(), false);
+      assert.equal(await queued.locator('.media-job-progress').isVisible(), true);
       await queued.locator('.media-job-cancel').click();
       assert.match(await queued.textContent(), /Tracking canceled/);
       assert.equal(await queued.locator('.media-job-cog').isVisible(), false);
@@ -128,6 +132,13 @@ test('Jobs separates generation from saved media, keeps cancel usable when busy,
       assert.equal(await page.locator('#media-assets-panel').isVisible(), true);
       assert.equal(await page.locator('#media-jobs-panel').isVisible(), false);
       assert.equal(await page.locator('#media-unread').isVisible(), false);
+      await page.evaluate(() => window.emitJob({ type: 'media-job', job: { id: '3'.repeat(32), status: 'failed', error: 'BadDimensions'.repeat(32) } }));
+      const failed = page.locator('.media-job[data-status="failed"]');
+      assert.match(await failed.locator('.media-job-status').textContent(), /Generation failed/);
+      await page.locator('#media-tab-jobs').click();
+      assert.equal(await failed.evaluate(card => card.scrollWidth <= card.clientWidth), true);
+      assert.equal(await failed.locator('.media-job-cancel').isVisible(), false);
+      await page.locator('#media-tab-assets').click();
       await page.evaluate(() => window.finishJobs());
       assert.equal(await page.locator('#media-jobs-count').isVisible(), false);
       assert.equal(await page.locator('#media-tab-jobs .media-tab-icon').isVisible(), true);

@@ -127,7 +127,8 @@
       .template-entry { display: flex; align-items: center; gap: 12px; }
       .template-entry + .template-entry { margin-top: 2px; }
       .template-state { color: var(--muted); font-size: 11px; font-weight: 400; }
-      .template-detail { margin: 22px 8px 0; color: var(--ink); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+      .templates-content:has(#templates-detail:not([hidden])) .templates-intro { display: none; }
+      .template-detail { margin: 8px 8px 0; color: var(--ink); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
       .template-back { display: flex; width: fit-content; margin-bottom: 16px; }
       .template-back svg { width: 14px; height: 14px; flex: 0 0 auto; }
       .template-detail-title { margin: 0 0 10px; font: 600 20px/1.2 var(--display); }
@@ -147,7 +148,7 @@
       .template-recovery h3 { margin: 0 0 5px; font-size: 13px; }
       .template-recovery p { margin: 0 0 10px; }
       .conversation { width: 100%; display: flex; flex-direction: column; overflow: hidden; }
-      .conversation-head { min-height: var(--panel-header-height); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px 0 14px; border-bottom: 1px solid #e5e7df; }
+      .conversation-head { min-height: var(--panel-header-height); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--line); }
       .conversation-actions { display: flex; align-items: center; gap: 4px; }
       .conversation-title { display: grid; gap: 3px; min-width: 0; }
       .conversation-actions { flex-shrink: 0; }
@@ -156,10 +157,10 @@
       .chat-history-row + .chat-history-row { margin-top: 2px; }
       .chat-history-row strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .chat-history-row time { font-variant-numeric: tabular-nums; }
-      .chat-history-list time, #chat-history-status { color: var(--muted); font-size: 11px; }
+      .chat-history-list time, #chat-history-status { color: var(--muted); font-size: 12px; }
       #chat-history-status { margin: 12px 12px 0; line-height: 1.5; }
       #chat-history-status:empty { display: none; }
-      .chat-history-note { flex: 0 0 auto; margin: 0; border-top: 1px solid var(--line); padding: 12px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+      .chat-history-note { flex: 0 0 auto; margin: 0; border-top: 1px solid var(--line); padding: 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
       .conversation-content { min-height: 0; display: flex; flex: 1; flex-direction: column; overflow: hidden; }
       #messages { flex: 1; min-height: 0; overflow: auto; padding: 14px 12px; display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
       .message { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; font-size: 12px; }
@@ -234,21 +235,23 @@
       #status { min-height: 0; margin: 0; padding: 0 13px; color: var(--muted); font-size: 12px; }
       #status:not(:empty) { padding-top: 4px; padding-bottom: 5px; }
       #status.error, #settings-status.error, #skill-status.error, #kit-status.error, #new-canvas-status.error, #chat-history-status.error { color: #9d3727; }
-      #chat-form { display: grid; gap: 0; border-top: 1px solid var(--line); padding: 0; }
-      .composer { overflow: hidden; background: var(--paper); }
+      #chat-form { --composer-inset: 12px; display: grid; border-top: 1px solid var(--line); }
+      .conversation-content #chat-form { flex: 0 0 auto; max-height: 100%; overflow-y: auto; }
+      .composer { min-width: 0; background: var(--paper); }
       .composer:focus-within { background: #fffefa; }
-      .composer-topline { min-height: 38px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 5px 10px; }
+      .composer-topline { min-height: 38px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 8px var(--composer-inset) 4px; }
       .composer-options { display: flex; flex: 1 1 100%; align-items: center; gap: 7px; min-width: 0; }
-      .model-picker { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; color: var(--muted); font-size: 11px; }
+      .model-picker { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; color: var(--muted); font-size: 12px; }
       #chat-model, #codex-model { width: 100%; min-width: 0; min-height: 30px; border: 0; border-radius: 5px; padding: 4px 5px; color: var(--green-deep); background: var(--green-wash); font-size: 12px; font-weight: 600; text-overflow: ellipsis; }
       #prompt-template { max-width: 130px; min-height: 29px; border: 0; border-radius: 5px; padding: 4px; color: var(--muted); background: transparent; font-size: 11px; }
       #prompt-template:hover { background: var(--green-wash); }
       #chat-model:disabled, #prompt-template:disabled { opacity: .58; }
-      #attach-media { flex: 0 0 auto; }
+      .composer-topline .button.small { font-size: 12px; }
+      #attach-media, #composer-skills { flex: 0 0 auto; padding-inline: 5px; }
       #attach-media svg { width: 15px; height: 15px; }
-      #composer-skills { flex: 0 0 auto; margin-left: auto; white-space: nowrap; }
-      #message { display: block; width: 100%; min-height: 64px; max-height: 140px; resize: vertical; border: 0; border-radius: 0; padding: 10px 11px 5px; color: var(--ink); background: transparent; line-height: 1.45; font-size: 12px; }
-      #message:focus { outline: none; }
+      #composer-skills { margin-left: auto; white-space: nowrap; }
+      #message { display: block; width: calc(100% - 2 * var(--composer-inset)); margin: 4px var(--composer-inset); min-height: 76px; max-height: 140px; resize: vertical; border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; color: var(--ink); caret-color: var(--green); background: #fffefa; line-height: 1.5; font-size: 13px; }
+      #message:focus { outline: 2px solid var(--green); outline-offset: -2px; }
       .attachment-strip { display: flex; flex-wrap: wrap; gap: 7px; padding: 8px 9px; border-bottom: 1px solid #eceee9; }
       .attachment-strip[hidden] { display: none; }
       .attachment-chip { position: relative; width: 76px; height: 66px; display: grid; place-items: center; overflow: hidden; border: 1px solid #d8ded5; border-radius: 7px; background: #f1f2ec; }
@@ -258,8 +261,8 @@
       .attachment-remove { position: absolute; top: 2px; right: 2px; min-width: 22px; min-height: 22px; border: 0; border-radius: 5px; color: white; background: #183c2fd9; font-size: 10px; font-weight: 700; }
       .attachment-remove:hover { background: #913e2e; }
       #message::placeholder, input::placeholder, textarea::placeholder { color: #65736b; opacity: 1; }
-      .composer-footer { min-height: 37px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 10px 9px; }
-      .composer-help { min-width: 0; color: #68766e; font-size: 12px; line-height: 1.3; }
+      .composer-footer { min-height: 37px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px var(--composer-inset) 10px; }
+      .composer-help { min-width: 0; color: var(--muted); font-size: 12px; line-height: 1.3; }
       #send { min-width: 70px; min-height: 31px; }
       #send svg { width: 13px; height: 13px; }
       #send[data-action="stop"] { min-width: 70px; color: #963c2c; background: #f4e7e0; }
@@ -281,17 +284,17 @@
       .canvas-tab-close svg { width: 12px; height: 12px; }
       .canvas-tab-close:hover { color: #953c2b; background: #f4e9e4; }
       .canvas-host { position: relative; flex: 1; min-height: 180px; overflow: hidden; background: #fff; }
-      .canvas-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; overflow: auto; padding: 32px 24px; color: var(--ink); background: radial-gradient(ellipse at 50% 40%, #fffefa, var(--paper) 75%); }
+      .canvas-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 24px; overflow: auto; padding: 32px 24px; color: var(--ink); background: radial-gradient(ellipse at 50% 40%, #fffefa, var(--paper) 75%); }
+      .canvas-empty > * { flex-shrink: 0; }
       .canvas-empty[hidden] { display: none; }
       .canvas-start-heading { width: min(100%, 600px); text-align: left; }
       .canvas-start-heading h3 { margin: 0; color: var(--green-deep); font: 500 34px/1.15 var(--display); letter-spacing: -.025em; }
       .canvas-start-heading p { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
       .canvas-start-composer, .canvas-starters { width: min(100%, 600px); }
-      .canvas-start-composer #chat-form { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
-      .canvas-start-composer #chat-form:focus-within { border-color: var(--green); }
-      .canvas-start-composer .composer-topline { padding: 10px 14px 5px; }
-      .canvas-start-composer #message { min-height: 110px; padding: 13px 15px; font-size: 14px; line-height: 1.6; }
-      .canvas-start-composer .composer-footer { padding: 7px 14px 13px; }
+      .canvas-start-composer #chat-form { --composer-inset: 14px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+      .canvas-start-composer .composer-topline { padding-block: 10px 5px; }
+      .canvas-start-composer #message { min-height: 110px; padding: 10px 12px; font-size: 14px; line-height: 1.6; }
+      .canvas-start-composer .composer-footer { padding-block: 7px 13px; }
       .canvas-start-composer #status { margin: 9px 0 0; padding: 0; text-align: left; }
       .canvas-starters > p { margin: 0 0 10px; color: var(--muted); font-size: 12px; line-height: 1.5; }
       .canvas-starter-list { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -465,8 +468,8 @@
       .themed-dropdown-trigger svg { flex: 0 0 auto; width: 13px; height: 13px; color: var(--muted); }
       .themed-dropdown-project-select { flex: 1; max-width: 320px; }
       .themed-dropdown-chat-model, .themed-dropdown-codex-model { flex: 1; }
-      .themed-dropdown-chat-model .themed-dropdown-trigger, .themed-dropdown-codex-model .themed-dropdown-trigger { min-height: 29px; border: 0; padding: 4px 6px; font-size: 11px; }
-      .themed-dropdown-prompt-template .themed-dropdown-trigger { min-height: 29px; border: 0; padding: 4px 6px; color: var(--muted); background: transparent; font-size: 11px; }
+      .themed-dropdown-chat-model .themed-dropdown-trigger, .themed-dropdown-codex-model .themed-dropdown-trigger { min-height: 29px; border: 0; padding: 4px 6px; font-size: 12px; }
+      .themed-dropdown-prompt-template .themed-dropdown-trigger { min-height: 29px; border: 0; padding: 4px 6px; color: var(--muted); background: transparent; font-size: 12px; }
       .themed-dropdown-prompt-template { max-width: 130px; }
       .themed-dropdown-popup { position: fixed; z-index: 1000; display: flex; flex-direction: column; overflow: hidden; border-radius: 8px; padding: 5px; color: var(--ink); background: var(--paper); box-shadow: 0 8px 30px #173b2d38; }
       .themed-dropdown-search { flex: 0 0 auto; width: 100%; min-height: 35px; border: 1px solid var(--line); border-radius: 5px; padding: 7px 9px; margin-bottom: 5px; color: var(--ink); background: var(--paper-deep); font-size: 12px; caret-color: var(--green); }
@@ -496,7 +499,7 @@
       .project-kit-option { display: flex; align-items: center; gap: 9px; min-height: 34px; color: var(--ink); font-size: 12px; cursor: pointer; }
       .project-kit-option input { flex: 0 0 auto; width: 15px; height: 15px; margin: 0; accent-color: var(--green); }
       .project-kit-option span { flex: 1; }
-      .project-kit-option small, #project-kit-status { color: var(--muted); font-size: 11px; line-height: 1.5; }
+      .project-kit-option small, #project-kit-status { color: var(--muted); font-size: 12px; line-height: 1.5; }
       #project-kit-status { margin: 8px 0 0; }
       #project-kit-status[data-error="true"] { color: #9d3727; }
       .project-media-item { min-width: 0; }
@@ -511,12 +514,15 @@
       .project-thumbnail-kind { position: absolute; right: 5px; bottom: 5px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px; padding: 3px 5px; color: var(--paper); background: #173b2de6; font-size: 10px; font-variant-numeric: tabular-nums; }
       .project-thumbnail-kind svg { width: 12px; height: 12px; }
       .project-thumbnail-placeholder { width: 28px; height: 28px; }
-      .media-job-preview { align-content: center; gap: 10px; padding: 14px; color: var(--green); }
-      .media-job-cog { position: absolute; top: 7px; right: 7px; width: 20px; height: 20px; animation: media-job-turn 3s linear infinite; }
+      .media-job-preview { color: var(--green); }
+      .media-job[data-status="failed"] .media-job-preview, .media-job-error { color: #9d3727; }
+      .media-job[data-status="cancelled"] .media-job-preview { color: var(--muted); }
+      #nav-media[aria-pressed="true"] .media-generating::after { animation: none; border-right-color: currentColor; }
+      .media-job-cog { position: absolute; top: 0; right: 0; width: 17px; height: 17px; }
       @keyframes media-job-turn { to { transform: rotate(360deg); } }
-      .media-job-status { font-size: 12px; font-weight: 500; }
-      .media-job-detail, .media-job-error { margin: 4px 0; color: var(--muted); font-size: 11px; line-height: 1.5; font-variant-numeric: tabular-nums; }
-      .media-job-error { color: var(--ink); }
+      .media-job-status { font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
+      .media-job-detail, .media-job-error { margin: 4px 0; overflow-wrap: anywhere; font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+      .media-job-detail { color: var(--muted); }
       .media-drawer-head { padding-block: 0; }
       .media-drawer-tabs { display: flex; align-self: stretch; gap: 4px; min-width: 0; }
       .media-drawer-tabs button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 80px; min-height: calc(var(--panel-header-height) - 1px); border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 0 12px; color: var(--muted); background: transparent; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -527,17 +533,17 @@
       .media-drawer-tabs button[aria-selected="true"] { border-bottom-color: var(--green); color: var(--green); background: var(--green-wash); }
       .media-drawer-tabs button:focus-visible { outline-offset: -4px; }
       .media-tab-panel { min-height: 0; flex: 1; display: flex; flex-direction: column; }
-      .media-jobs-intro { margin: 0; padding: 12px 14px; color: var(--muted); font-size: 11px; line-height: 1.5; border-bottom: 1px solid var(--line); }
+      .media-jobs-intro { margin: 0; padding: 12px 14px; color: var(--muted); font-size: 12px; line-height: 1.5; border-bottom: 1px solid var(--line); }
       .media-jobs-list { display: grid; gap: 10px; padding: 14px; }
       .media-jobs-list .media-job { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
       .media-jobs-list .media-job-preview { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; width: auto; min-height: 24px; aspect-ratio: auto; padding: 0 26px 6px 0; background: transparent; overflow: visible; }
       .media-jobs-list .project-thumbnail-placeholder { width: 17px; height: 17px; }
-      .media-jobs-list .media-job-cog { top: 0; right: 0; width: 17px; height: 17px; }
       .media-jobs-list .project-media-name { font-size: 13px; font-weight: 500; }
       .media-job-id { display: block; overflow-wrap: anywhere; margin: 7px 0; color: var(--muted); font-size: 10px; line-height: 1.5; user-select: text; }
       .media-job-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .media-job-actions:not(:has(button:not([hidden]))) { display: none; }
       .media-job-actions .button { min-height: 30px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 5px; font-size: 11px; }
-      .media-job-progress { width: 80%; height: 3px; border: 0; accent-color: var(--green); }
+      .media-job-progress { flex-basis: 100%; min-width: 0; height: 4px; border: 0; accent-color: var(--green); }
       .media-job-progress::-webkit-progress-bar { background: var(--line); }
       .media-job-progress::-webkit-progress-value { background: var(--green); }
       .project-media-name { overflow: hidden; margin: 6px 0 2px; color: var(--ink); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
@@ -554,8 +560,8 @@
       .media-filter-controls input::placeholder { color: var(--muted); opacity: 1; }
       .media-filter-controls select { width: 100%; min-width: 0; }
       .media-filter-controls label { font-size: 11px; color: var(--muted); display: grid; gap: 4px; }
-      .media-filter-controls p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
-      .media-filter-controls #media-filters-reset { justify-self: start; }
+      .media-filter-controls p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+      .media-filter-controls #media-filters-reset { justify-self: end; }
       .timeline-chat-context { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: var(--green-wash); font-size: 12px; color: var(--green-deep); }
       .timeline-chat-context[hidden] { display: none; }
       .image-viewer { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; background: var(--paper-deep); }
@@ -581,8 +587,8 @@
         .workbench-splitter { display: none; }
         .canvas-panel { grid-column: 1; grid-row: 4; min-height: 470px; }
         .studio[data-sidebar="open"] .canvas-panel { border-top: 1px solid var(--line); }
-        .studio[data-sidebar="closed"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 54px minmax(0, 1fr); }
-        .studio[data-sidebar="closed"] .canvas-panel { grid-column: 1; grid-row: 3; min-height: 520px; }
+        .studio[data-sidebar="closed"] { grid-template-columns: minmax(0, 1fr); height: 100dvh; grid-template-rows: auto 54px minmax(0, 1fr); }
+        .studio[data-sidebar="closed"] .canvas-panel { grid-column: 1; grid-row: 3; min-height: 0; }
         .settings-shell { grid-template-columns: 140px minmax(0, 1fr); }
       }
       @media (max-width: 620px) {
@@ -610,6 +616,12 @@
         .skill-editor { padding-top: 13px; }
         .canvas-empty { justify-content: flex-start; padding: 36px 18px; }
         .canvas-start-heading h3 { font-size: 28px; }
+      }
+      @media (max-height: 650px) {
+        .canvas-empty { gap: 14px; padding: 16px 18px; }
+        .canvas-start-heading h3 { font-size: 28px; }
+        .canvas-start-heading p { margin-top: 5px; }
+        .canvas-start-composer #message { min-height: 76px; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -687,7 +699,7 @@
             <input id="media-search" type="search" aria-label="Search media" placeholder="Search name, type, or ID" />
             <label>Type<select id="media-type-filter" aria-label="Filter media type"><option value="all">All types</option><option value="image">Images</option><option value="video">Videos</option><option value="audio">Audio</option></select></label>
             <label>Sort<select id="media-sort" aria-label="Sort media"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option><option value="duration">Longest first</option><option value="size">Largest first</option></select></label>
-            <button id="media-import" type="button" class="button small">Import media</button>
+            <button id="media-import" type="button" class="button outline small">Import media</button>
             <button id="media-filters-reset" type="button" class="button quiet small" aria-label="Reset media search and filters">Reset</button>
             <p>All media includes the latest 200 items.</p>
           </div>
@@ -705,7 +717,7 @@
           </div>
         </section>
         <section id="chat-history-panel" class="panel chat-history" aria-labelledby="chat-history-title" hidden>
-          <div class="section-head"><h2 id="chat-history-title">History</h2><button id="history-new-chat" class="icon-button" type="button" data-action-icon="newChat" aria-label="New chat" title="New chat"></button></div>
+          <div class="section-head"><h2 id="chat-history-title">History</h2><div class="conversation-actions"><button id="history-new-chat" class="icon-button" type="button" data-action-icon="newChat" aria-label="New chat" title="New chat"></button><button id="history-close" class="fold-button" type="button" aria-label="Return to chat" title="Return to chat"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m9 4-4 4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
           <p id="chat-history-status" role="status" aria-live="polite"></p><div id="chat-history-list" class="chat-history-list" aria-label="Saved conversations"></div>
           <p class="chat-history-note">Chats are saved on this device. Opening a chat leaves your current project in place.</p>
         </section>
@@ -736,7 +748,7 @@
                   <label id="codex-model-picker" class="model-picker" for="codex-model" hidden>Codex<select id="codex-model" aria-label="Codex model" aria-describedby="status" disabled><option value="">Sign in to choose a model</option></select></label>
                 </div>
                 <button id="attach-media" class="button quiet small" type="button" aria-label="Attach image, audio, or video" title="Attach image, audio, or video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8.5 4.1-4.1a2.1 2.1 0 0 1 3 3l-5.4 5.4a3.2 3.2 0 0 1-4.5-4.5l5.4-5.4"/></svg>Attach</button>
-                <input id="media-files" class="sr-only" type="file" multiple accept="image/png,image/jpeg,image/webp,audio/mpeg,audio/wav,video/mp4,video/webm" />
+                <input id="media-files" hidden type="file" multiple accept="image/png,image/jpeg,image/webp,audio/mpeg,audio/wav,video/mp4,video/webm" />
                 <select id="prompt-template" aria-label="Insert a prompt template"><option value="">Templates</option><option value="image">Generate an image</option><option value="video">Generate a video</option><option value="canvas">Interactive canvas</option><option value="audio">Audio sketch</option><option value="storyboard">Video storyboard</option></select>
                 <button id="composer-skills" class="button quiet small" type="button" aria-haspopup="dialog">Use skills</button>
               </div>
